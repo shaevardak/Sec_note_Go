@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secure Notes (Go)</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>Secure Notes</h1>
+    <p id="status" role="status"></p>
+
+    <section id="login-box">
+      <h2>Вход</h2>
+      <form id="login-form">
+        <input id="username" placeholder="Логин" autocomplete="username" value="student">
+        <input id="password" type="password" placeholder="Пароль" autocomplete="current-password">
+        <button type="submit">Войти</button>
+      </form>
+    </section>
+
+    <section id="app-box" hidden>
+      <div class="bar">
+        <span>Вы вошли как <b id="who"></b></span>
+        <button id="logout" type="button">Выйти</button>
+      </div>
+
+      <h2>Новая заметка</h2>
+      <form id="note-form">
+        <input id="title" maxlength="100" placeholder="Название (до 100 символов)">
+        <textarea id="content" maxlength="2000" rows="4" placeholder="Текст (до 2000 символов)"></textarea>
+        <button type="submit">Добавить</button>
+      </form>
+
+      <h2>Поиск</h2>
+      <form id="search-form">
+        <input id="q" maxlength="100" placeholder="Точный текст для поиска">
+        <button type="submit">Найти</button>
+        <button id="reset" type="button">Сбросить</button>
+      </form>
+
+      <h2>Заметки</h2>
+      <ul id="list"></ul>
+    </section>
+  </main>
+  <script src="/notes.js"></script>
+</body>
+</html>
